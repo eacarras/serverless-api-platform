@@ -1,0 +1,20 @@
+name: Bug report
+description: File a bug report
+title: "[bug] "
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: A clear and concise description.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    attributes:
+      label: Version (git SHA or tag)
+  - type: textarea
+    attributes:
+      label: Logs / traces (if any)

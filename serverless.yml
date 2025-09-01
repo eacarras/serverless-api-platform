@@ -1,0 +1,40 @@
+service: serverless-api-platform
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  stage: dev
+  environment:
+    TABLE_NAME: ${self:service}-${sls:stage}-users
+
+plugins:
+  - serverless-offline
+
+functions:
+  createUser:
+    handler: dist/createUser.handler
+    events:
+      - httpApi:
+          path: /users
+          method: post
+  listUsers:
+    handler: dist/listUsers.handler
+    events:
+      - httpApi:
+          path: /users
+          method: get
+
+resources:
+  Resources:
+    UsersTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.TABLE_NAME}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: id
+            AttributeType: S
+        KeySchema:
+          - AttributeName: id
+            KeyType: HASH
